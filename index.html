@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warung Nasi Pecel Ibu Rinasari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --hijau: #2d6a4f;
+  --hijau-muda: #52b788;
+  --hijau-terang: #d8f3dc;
+  --kuning: #f4a261;
+  --kuning-muda: #fde8d0;
+  --coklat: #6b4226;
+  --coklat-muda: #f5ebe0;
+  --teks-gelap: #1b2d1f;
+  --teks-abu: #5a6b5e;
+  --putih: #ffffff;
+  --bg: #fafaf8;
+  --radius: 12px;
+  --shadow: 0 2px 16px rgba(45,106,79,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Lato',sans-serif; background:var(--bg); color:var(--teks-gelap); }
+
+/* NAVBAR */
+nav {
+  background:var(--hijau);
+  padding:0 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:64px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,0.15);
+}
+.nav-brand { display:flex; align-items:center; gap:10px; }
+.nav-brand .logo {
+  width:38px; height:38px;
+  background:var(--kuning);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-weight:700; font-size:18px; color:var(--coklat);
+}
+.nav-brand span { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--putih); font-weight:700; }
+.nav-links { display:flex; gap:1.5rem; align-items:center; }
+.nav-links a { color:rgba(255,255,255,0.85); text-decoration:none; font-size:0.92rem; font-weight:400; transition:color 0.2s; }
+.nav-links a:hover { color:var(--kuning); }
+.nav-links .btn-admin {
+  background:var(--kuning); color:var(--coklat);
+  padding:7px 18px; border-radius:30px; font-weight:700; font-size:0.85rem; transition:opacity 0.2s;
+}
+.nav-links .btn-admin:hover { opacity:0.88; }
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg,#2d6a4f 60%,#52b788 100%);
+  color:var(--putih);
+  padding:80px 2rem 60px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-tag {
+  display:inline-block;
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:30px; padding:5px 16px;
+  font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:1.2rem;
+}
+.hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:700; margin-bottom:0.6rem; line-height:1.2; }
+.hero p { font-size:1.05rem; opacity:0.85; max-width:520px; margin:0 auto 2rem; line-height:1.7; }
+.hero-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+.btn-primary {
+  background:var(--kuning); color:var(--coklat);
+  padding:12px 28px; border-radius:30px; text-decoration:none;
+  font-weight:700; font-size:0.95rem;
+  transition:transform 0.2s,opacity 0.2s; display:inline-block; border:none; cursor:pointer;
+}
+.btn-primary:hover { transform:translateY(-2px); opacity:0.92; }
+.btn-outline {
+  border:2px solid rgba(255,255,255,0.7); color:var(--putih);
+  padding:11px 26px; border-radius:30px; text-decoration:none;
+  font-weight:700; font-size:0.95rem; transition:background 0.2s; display:inline-block;
+}
+.btn-outline:hover { background:rgba(255,255,255,0.15); }
+
+/* INFO STRIP */
+.info-strip {
+  background:var(--coklat-muda);
+  border-bottom:1px solid #e8ddd4;
+  padding:1rem 2rem;
+  display:flex; flex-wrap:wrap; gap:1.5rem;
+  justify-content:center; align-items:center;
+}
+.info-item { display:flex; align-items:center; gap:8px; font-size:0.88rem; color:var(--coklat); }
+.info-item .dot { width:8px; height:8px; border-radius:50%; background:var(--hijau-muda); }
+
+/* INFO MENU RINGKASAN */
+.info-menu-strip {
+  background:#f0faf4;
+  border-bottom:1px solid #c7e8d4;
+  padding:0.8rem 2rem;
+  display:flex; flex-wrap:wrap; gap:2rem;
+  justify-content:center; align-items:center;
+}
+.info-menu-item {
+  display:flex; align-items:center; gap:6px;
+  font-size:0.85rem; color:var(--hijau); font-weight:700;
+}
+.info-menu-item span.angka {
+  background:var(--hijau); color:var(--putih);
+  border-radius:20px; padding:2px 10px; font-size:0.82rem; font-weight:700;
+}
+
+/* MAIN */
+main { max-width:1100px; margin:0 auto; padding:2.5rem 1.5rem; }
+
+/* SEARCH */
+.search-wrap { margin-bottom:2rem; }
+.search-bar {
+  display:flex; gap:10px; max-width:520px; margin:0 auto;
+}
+.search-bar input {
+  flex:1; padding:12px 18px;
+  border:1.5px solid #d0e8d8; border-radius:30px;
+  font-size:0.95rem; font-family:'Lato',sans-serif;
+  outline:none; background:var(--putih); transition:border-color 0.2s;
+}
+.search-bar input:focus { border-color:var(--hijau); }
+.search-bar button {
+  background:var(--hijau); color:var(--putih); border:none;
+  border-radius:30px; padding:12px 22px;
+  font-size:0.9rem; font-weight:700; cursor:pointer; transition:background 0.2s;
+}
+.search-bar button:hover { background:#1e5436; }
+
+/* FILTER */
+.kategori-filter {
+  display:flex; gap:10px; flex-wrap:wrap;
+  margin-bottom:2rem; justify-content:center;
+}
+.btn-filter {
+  padding:8px 20px; border-radius:30px; border:1.5px solid #d0e8d8;
+  background:var(--putih); color:var(--hijau);
+  font-size:0.88rem; font-weight:700; cursor:pointer; transition:all 0.2s;
+}
+.btn-filter:hover, .btn-filter.active {
+  background:var(--hijau); color:var(--putih); border-color:var(--hijau);
+}
+
+/* SECTION */
+.menu-section { margin-bottom:3rem; }
+.section-title {
+  font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--hijau);
+  margin-bottom:1.2rem; display:flex; align-items:center; gap:12px;
+}
+.section-title::after { content:''; flex:1; height:1px; background:#d0e8d8; }
+
+/* GRID */
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1.2rem;
+}
+
+/* KARTU MENU */
+.menu-card {
+  background:var(--putih); border-radius:var(--radius);
+  overflow:hidden; box-shadow:var(--shadow); border:1px solid #e8f4ec;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.menu-card:hover { transform:translateY(-4px); box-shadow:0 6px 24px rgba(45,106,79,0.16); }
+
+/* GAMBAR MENU - menggunakan gambar nyata atau placeholder bergambar */
+.menu-card-img {
+  width:100%; height:160px; overflow:hidden; position:relative;
+  background:linear-gradient(135deg,var(--hijau-terang) 0%,#b7e4c7 100%);
+}
+.menu-card-img img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 0.3s;
+}
+.menu-card:hover .menu-card-img img { transform:scale(1.05); }
+
+/* Placeholder saat gambar gagal load */
+.menu-card-img .img-placeholder {
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:8px; padding:1rem;
+}
+.menu-card-img .img-placeholder .ph-icon {
+  width:64px; height:64px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem; font-weight:700; font-family:'Playfair Display',serif;
+  color:var(--putih);
+}
+.menu-card-img .img-placeholder .ph-nama {
+  font-size:0.78rem; font-weight:700; text-align:center;
+  color:var(--hijau); line-height:1.3;
+  max-width:140px;
+}
+
+.menu-card-body { padding:1rem 1.1rem; }
+.menu-card-nama {
+  font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700;
+  color:var(--teks-gelap); margin-bottom:4px;
+}
+.menu-card-desc { font-size:0.83rem; color:var(--teks-abu); margin-bottom:10px; line-height:1.5; }
+.menu-card-footer { display:flex; align-items:center; justify-content:space-between; }
+.menu-harga { font-size:1.1rem; font-weight:700; color:var(--hijau); }
+.menu-badge { background:var(--hijau-terang); color:var(--hijau); font-size:0.75rem; padding:3px 10px; border-radius:20px; font-weight:700; }
+.menu-badge.habis { background:#fee2e2; color:#991b1b; }
+
+/* KOSONG */
+.kosong { text-align:center; padding:3rem; color:var(--teks-abu); }
+.kosong .icon { font-size:3rem; margin-bottom:1rem; }
+
+/* FOOTER */
+footer { background:var(--hijau); color:rgba(255,255,255,0.8); text-align:center; padding:2rem 1rem; font-size:0.88rem; }
+footer strong { color:var(--kuning); }
+
+/* RESPONSIF */
+@media (max-width:600px) {
+  nav { padding:0 1rem; }
+  .nav-brand span { font-size:0.9rem; }
+  .nav-links { gap:0.8rem; }
+  .hero { padding:50px 1rem 40px; }
+  main { padding:1.5rem 1rem; }
+  .info-strip { padding:0.8rem 1rem; gap:1rem; }
+}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand">
+      <div class="logo">R</div>
+      <span>Warung Nasi Pecel Ibu Rinasari</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Menu</a>
+      <a href="#info-warung">Info Warung</a>
+      <a href="login.html" class="btn-admin">Admin</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-tag">Kuliner Khas Malang</div>
+    <h1>Nasi Pecel Ibu Rinasari</h1>
+    <p>Nikmati cita rasa pecel autentik dengan bumbu kacang rempah pilihan. Sajian lezat, harga bersahabat.</p>
+    <div class="hero-actions">
+      <a href="#menu-publik" class="btn-primary">Lihat Menu</a>
+      <a href="#info-warung" class="btn-outline">Info Warung</a>
+    </div>
+  </div>
+
+  <!-- INFO WARUNG — otomatis dari AppData.pengaturan -->
+  <div class="info-strip" id="info-warung">
+    <div class="info-item">
+      <div class="dot"></div>
+      <strong>Jam Buka:</strong>&nbsp;<span id="txt-jam">07.00 – 14.00 WIB</span>
+    </div>
+    <div class="info-item">
+      <div class="dot"></div>
+      <strong>Alamat:</strong>&nbsp;<span id="txt-alamat">Jl. Bandungrejosari, Gang Mandala C, Kec. Sukun, Kota Malang</span>
+    </div>
+    <div class="info-item">
+      <div class="dot"></div>
+      <strong>Telepon:</strong>&nbsp;<span id="txt-telp">0812-XXXX-XXXX</span>
+    </div>
+  </div>
+
+  <!-- RINGKASAN MENU — otomatis update saat menu bertambah/berkurang -->
+  <div class="info-menu-strip" id="info-menu-strip">
+    <div class="info-menu-item">
+      Total Menu: <span class="angka" id="info-total-menu">0</span>
+    </div>
+    <div class="info-menu-item">
+      Tersedia: <span class="angka" id="info-tersedia" style="background:#16a34a">0</span>
+    </div>
+    <div class="info-menu-item">
+      Habis: <span class="angka" id="info-habis" style="background:#dc2626">0</span>
+    </div>
+    <div class="info-menu-item">
+      Kategori: <span class="angka" id="info-kategori">0</span>
+    </div>
+  </div>
+
+  <main id="menu-publik">
+    <div class="search-wrap">
+      <div class="search-bar">
+        <input type="text" id="search-input"
+          placeholder="Cari menu... (misal: pecel, ayam, es jeruk)"
+          oninput="renderMenuPublik()"
+          onkeydown="if(event.key==='Enter') renderMenuPublik()">
+        <button onclick="renderMenuPublik()">🔍 Cari</button>
+      </div>
+    </div>
+    <div class="kategori-filter" id="filter-bar"></div>
+    <div id="menu-publik-list"></div>
+  </main>
+
+  <footer>
+    <p><strong>Warung Nasi Pecel Ibu Rinasari</strong></p>
+    <p style="margin-top:6px;">Sistem Informasi Menu &amp; Harga — Dikembangkan oleh Mahasiswa Teknik Informatika UNIKAMA 2025</p>
+  </footer>
+
+  <script>
+/* ============================================================
+   DATA TERPUSAT (AppData)
+   ============================================================ */
+const AppData = {
+
+  kategori: [
+    { id:1, nama:'Menu Utama',  desc:'Nasi dan menu utama warung' },
+    { id:2, nama:'Lauk Pauk',   desc:'Aneka pilihan lauk tambahan' },
+    { id:3, nama:'Minuman',     desc:'Minuman segar dan hangat' },
+    { id:4, nama:'Gorengan',    desc:'Aneka gorengan pelengkap' },
+  ],
+
+  menu: [
+    { id:1,  katId:1, nama:'Nasi Pecel Komplit', harga:15000, gambar:'https://assets.unileversolutions.com/recipes-v2/258082.jpg', desc:'Nasi pecel dengan bumbu kacang spesial, sayuran segar, dan lauk pilihan', status:'tersedia', warna:'#40916c' },
+    { id:2,  katId:1, nama:'Nasi Pecel Biasa',   harga:10000, gambar:'https://assets.pikiran-rakyat.com/crop/0x0:0x0/720x0/webp/photo/2023/07/02/109410515.jpg', desc:'Nasi pecel dengan bumbu kacang dan sayuran segar', status:'tersedia', warna:'#52b788' },
+    { id:3,  katId:1, nama:'Nasi Putih',          harga:5000,  gambar:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0DGM5-r1hd-pmyMJUXs63IHbZpzZM8oW1UkWfFSGgwBDRp7kkzit_t5g5ymj1iNZQWAkYU3rGyWMfuoO-DZsvl19V8OIRqLGVVSVyb4p7yyC6xAu3qBRBisNCxr6FHOuS-AWdSyhrpbEb/s320/20200818_020709.jpg',desc:'Nasi putih pulen porsi pas', status:'tersedia', warna:'#74c69d' },
+    { id:4,  katId:2, nama:'Tempe Goreng',        harga:3000,  gambar:'https://img-global.cpcdn.com/recipes/e52edf8f59301803/1200x630cq80/photo.jpg',desc:'Tempe goreng renyah, bumbu bawang gurih', status:'tersedia', warna:'#b5838d' },
+    { id:5,  katId:2, nama:'Tahu isi krispy',     harga:3000,  gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW4FzGorXO9--WeAiOQOegMdD1m9oaxMHMtQ&s',desc:'Tahu goreng gurih keemasan', status:'tersedia', warna:'#e9c46a' },
+    { id:6,  katId:2, nama:'Ayam Goreng',         harga:12000, gambar:'https://img-global.cpcdn.com/recipes/45715f20518c5073/400x400cq80/photo.jpg',desc:'Ayam goreng rempah pilihan, garing di luar lembut di dalam', status:'tersedia', warna:'#e76f51' },
+    { id:7,  katId:2, nama:'Telur Dadar',         harga:5000,  gambar:'https://asset.kompas.com/crops/MYuiX-fTmRZxeWM7yPOlTMapYpA=/68x0:893x550/1200x800/data/photo/2023/03/29/6423c8acd0df4.jpg',desc:'Telur dadar khas warung, tipis dan gurih', status:'tersedia', warna:'#f4a261' },
+    { id:8,  katId:2, nama:'Ikan Asin',           harga:4000,  gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6ReHkt-NaEW42f5PSbPZEBPwA3TtRV7a4gg&s',desc:'Ikan asin goreng kering crispy', status:'habis', warna:'#6d6875' },
+    { id:9,  katId:3, nama:'Es Teh Manis',        harga:5000,  gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScyD31JtLmhsX4E-qGWs_9TvhsTnSQNUTPBQ&s',desc:'Teh manis segar dengan es batu', status:'tersedia', warna:'#48cae4' },
+    { id:10, katId:3, nama:'Teh Hangat',          harga:4000,  gambar:'https://png.pngtree.com/png-clipart/20250525/original/pngtree-warm-cup-of-tea-with-delicate-floral-teacup-set-png-image_21076732.png',desc:'Teh hangat manis menyegarkan', status:'tersedia', warna:'#c77dff' },
+    { id:11, katId:3, nama:'Es Jeruk',            harga:6000,  gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpyaU0b0fp8jxwhIhBmEfIMTWq9SxQWwuWcQ&s',desc:'Perasan jeruk segar dengan es batu', status:'tersedia', warna:'#f77f00' },
+    { id:12, katId:4, nama:'Mendoan',             harga:2000,  gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwUllp1lLV1yNYRZ-qCY2DZbn2iNoUBPd3rw&s', desc:'Tempe mendoan tepung tipis, gurih renyah', status:'tersedia', warna:'#a7c957' },
+    { id:13, katId:4, nama:'Bakwan',              harga:2000,  gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHtB6QTNfOT_H3XZuTaOyVSUskgScKEbIGLg&s',desc:'Bakwan sayur renyah, pelengkap nasi pecel', status:'tersedia', warna:'#588157' },
+    { id:14, katId:1, nama:'Nasi Telur Bulat',    harga:9000,  gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBXWyDVLfUNSmHbjP9YoGORJsjz2UdRt-w9Q&s',desc:'Nasi telur bulat lezat dan bergizi', status:'tersedia', warna:'#588157' },
+    { id:15, katId:1, nama:'Nasi Ikan',           harga:10000, gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_1ayrVg_55VoMqsGFuDKxDkN2Y1yJwfEJhA&s',desc:'Nasi Ikan Berkualitas', status:'tersedia', warna:'#588157' },
+    { i:16,  katId:1,  nama:'Nasi Ayam Geprek',   harga:10000, gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTrNuJfZFQmc37kxyGFoPbaZEhPoFyCeIRTQ&s',desc:'Nasi Ayam Geprek enak dan berkualitas', status:'tersedia', warna:'#588157' },
+    { i:17,  katId:1,  nama:'Nasi Tempe',          harga:6000, gambar:'https://lh5.googleusercontent.com/proxy/Y6tIqAN5a5S80-Xou5lhhMgaGMvDyZ4azrzmH3XMoxCVmRWDMSwuu13_GiHq2Diee2KGLzrzxen4yi6CAmeaq4J77PJVG6AEzxX-BI0lrbQzncMbxPXqLZhTgJyeOzGQgbNeWdflTowA_Tc',desc:'Nasi tempeh gurih sampai ke mulut', status:'tersedia', warna:'#588157' },
+    { i:18,  katId:1,  nama:'Nasi Ayam Kecap',   harga:10000, gambar:'https://i.ytimg.com/vi/30tUKHBl8cg/maxresdefault.jpg',desc:'Nasi Ayam Enak enak di lidah buruan pesan', status:'tersedia', warna:'#588157' },
+    { i:19,  katId:1,  nama:'Nasi Telur Dadar',   harga:9000, gambar:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL3BIDmmjQo8Y6Einq8hi4P5YM5Nm9KQr2-A&s',desc:'Nasi Telur Dadar buruan pesan', status:'tersedia', warna:'#588157' },
+  ],
+
+  pengaturan: {
+    nama:   'Warung Nasi Pecel Ibu Rinasari',
+    alamat: 'Jl. Bandungrejosari, Gang Mandala C, Kec. Sukun, Kota Malang',
+    telp:   '0812-XXXX-XXXX',
+    buka:   '07.00',
+    tutup:  '14.00',
+  },
+
+  nextMenuId: 14,
+  nextKatId:  5,
+
+  getKategori(id)          { return this.kategori.find(k => k.id === id); },
+  getMenuByKategori(katId) {
+    if (katId === 'semua') return [...this.menu];
+    return this.menu.filter(m => m.katId === Number(katId));
+  },
+  countMenuByKategori(katId) { return this.menu.filter(m => m.katId === katId).length; },
+  tambahMenu(obj)    { this.menu.push({ id: this.nextMenuId++, ...obj }); },
+  updateMenu(id,obj) { const i=this.menu.findIndex(m=>m.id===id); if(i!==-1) this.menu[i]={...this.menu[i],...obj}; },
+  hapusMenu(id)      { this.menu=this.menu.filter(m=>m.id!==id); },
+  tambahKategori(obj)    { this.kategori.push({ id: this.nextKatId++, ...obj }); },
+  updateKategori(id,obj) { const i=this.kategori.findIndex(k=>k.id===id); if(i!==-1) this.kategori[i]={id,...obj}; },
+  hapusKategori(id) {
+    if(this.countMenuByKategori(id)>0) return false;
+    this.kategori=this.kategori.filter(k=>k.id!==id); return true;
+  },
+  simpanPengaturan(obj) { this.pengaturan={...this.pengaturan,...obj}; },
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let activeFilter = 'semua';
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function () {
+  renderInfoWarung();
+  renderInfoMenu();
+  renderFilterBar();
+  renderMenuPublik();
+});
+
+/* ============================================================
+   INFO WARUNG — baca dari AppData.pengaturan
+   ============================================================ */
+function renderInfoWarung() {
+  const p = AppData.pengaturan;
+  const elJam    = document.getElementById('txt-jam');
+  const elAlamat = document.getElementById('txt-alamat');
+  const elTelp   = document.getElementById('txt-telp');
+  if (elJam)    elJam.textContent    = p.buka + ' – ' + p.tutup + ' WIB';
+  if (elAlamat) elAlamat.textContent = p.alamat;
+  if (elTelp)   elTelp.textContent   = p.telp;
+}
+
+/* ============================================================
+   RINGKASAN MENU — otomatis update
+   ============================================================ */
+function renderInfoMenu() {
+  const total    = AppData.menu.length;
+  const tersedia = AppData.menu.filter(m => m.status === 'tersedia').length;
+  const habis    = AppData.menu.filter(m => m.status === 'habis').length;
+  const kat      = AppData.kategori.length;
+
+  const elTotal    = document.getElementById('info-total-menu');
+  const elTersedia = document.getElementById('info-tersedia');
+  const elHabis    = document.getElementById('info-habis');
+  const elKat      = document.getElementById('info-kategori');
+
+  if (elTotal)    elTotal.textContent    = total;
+  if (elTersedia) elTersedia.textContent = tersedia;
+  if (elHabis)    elHabis.textContent    = habis;
+  if (elKat)      elKat.textContent      = kat;
+}
+
+/* ============================================================
+   FILTER BAR
+   ============================================================ */
+function renderFilterBar() {
+  const bar = document.getElementById('filter-bar');
+  if (!bar) return;
+
+  let html = `<button class="btn-filter ${activeFilter==='semua'?'active':''}" onclick="setFilter('semua',this)">Semua</button>`;
+  AppData.kategori.forEach(k => {
+    const count = AppData.countMenuByKategori(k.id);
+    html += `<button class="btn-filter ${activeFilter==k.id?'active':''}" onclick="setFilter(${k.id},this)">${k.nama} <small style="opacity:0.7">(${count})</small></button>`;
+  });
+  bar.innerHTML = html;
+}
+
+function setFilter(val, el) {
+  activeFilter = val;
+  document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderMenuPublik();
+}
+
+/* ============================================================
+   RENDER MENU PUBLIK — dengan pencarian berfungsi
+   ============================================================ */
+function renderMenuPublik() {
+  const wrap = document.getElementById('menu-publik-list');
+  if (!wrap) return;
+
+  const q = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+
+  const katList = activeFilter === 'semua'
+    ? AppData.kategori
+    : AppData.kategori.filter(k => k.id == activeFilter);
+
+  let html = '';
+  let totalTampil = 0;
+
+  katList.forEach(kat => {
+    let items = AppData.menu.filter(m => m.katId == kat.id);
+
+    if (q) {
+      items = items.filter(m =>
+        m.nama.toLowerCase().includes(q) ||
+        (m.desc && m.desc.toLowerCase().includes(q))
+      );
+    }
+
+    if (!items.length) return;
+    totalTampil += items.length;
+
+    html += `
+      <div class="menu-section">
+        <div class="section-title">${kat.nama}</div>
+        <div class="menu-grid">
+          ${items.map(m => buatKartuMenu(m)).join('')}
+        </div>
+      </div>`;
+  });
+
+  if (!html) {
+    html = `
+      <div class="kosong">
+        <div class="icon">🔍</div>
+        <p><strong>Menu "${q || ''}" tidak ditemukan.</strong></p>
+        <p style="margin-top:8px;font-size:0.85rem;">Coba kata kunci lain atau pilih kategori berbeda.</p>
+      </div>`;
+  }
+
+  wrap.innerHTML = html;
+}
+
+/* ============================================================
+   BUAT KARTU MENU — dengan gambar nyata + fallback placeholder
+   ============================================================ */
+function buatKartuMenu(m) {
+  const statusClass = m.status === 'habis' ? 'habis' : '';
+  const statusLabel = m.status === 'habis' ? 'Habis' : 'Tersedia';
+  const harga       = m.harga.toLocaleString('id-ID');
+  const warna       = m.warna || '#52b788';
+
+  // Singkatan nama untuk placeholder
+  const singkatan = m.nama.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+
+  return `
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img
+          src="${m.gambar || ''}"
+          alt="${m.nama}"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          onload="this.nextElementSibling.style.display='none';"
+        >
+        <div class="img-placeholder" style="display:none; background:linear-gradient(135deg,${warna}22 0%,${warna}44 100%);">
+          <div class="ph-icon" style="background:${warna};">${singkatan}</div>
+          <div class="ph-nama">${m.nama}</div>
+        </div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-nama">${m.nama}</div>
+        <div class="menu-card-desc">${m.desc}</div>
+        <div class="menu-card-footer">
+          <span class="menu-harga">Rp ${harga}</span>
+          <span class="menu-badge ${statusClass}">${statusLabel}</span>
+        </div>
+      </div>
+    </div>`;
+}
+  </script>
+</body>
+</html>
